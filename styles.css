@@ -1,14 +1,6 @@
 /* ==========================================================================
-   Apple-Inspired Dark Mode Base Styles
+   Base Styles & Animated Colorful Background
    ========================================================================== */
-:root {
-    --bg-color: #000000;
-    --surface-color: #1d1d1f;
-    --text-primary: #f5f5f7;
-    --text-secondary: #86868b;
-    --border-color: rgba(255, 255, 255, 0.1);
-}
-
 * {
     margin: 0;
     padding: 0;
@@ -20,193 +12,184 @@ html {
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "San Francisco", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    background-color: var(--bg-color);
-    color: var(--text-primary);
-    line-height: 1.47059;
-    letter-spacing: -0.022em;
-    -webkit-font-smoothing: antialiased;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    
+    /* The Colorful Background Behind the Tiles */
+    background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb);
+    background-size: 400% 400%;
+    animation: smoothGradient 15s ease infinite;
+    background-attachment: fixed; /* Keeps the background in place while scrolling */
+    
+    color: #1d1d1f;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* Background Animation */
+@keyframes smoothGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 /* ==========================================================================
-   Apple Global Navigation
+   Floating Glass Navigation
    ========================================================================== */
 nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 48px;
-    background-color: rgba(0, 0, 0, 0.8);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    position: sticky;
+    top: 20px;
     z-index: 1000;
-    border-bottom: 1px solid var(--border-color);
+    max-width: 900px;
+    margin: 0 auto 40px auto;
+    
+    /* Frosted Glass Effect */
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    
+    border-radius: 50px;
+    padding: 12px 20px;
     display: flex;
     justify-content: center;
-    align-items: center;
-}
-
-.nav-content {
-    display: flex;
-    gap: 24px;
-    overflow-x: auto;
-    padding: 0 20px;
-}
-
-.nav-content::-webkit-scrollbar {
-    display: none;
+    flex-wrap: wrap;
+    gap: 8px;
+    
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
 nav a {
     text-decoration: none;
-    color: #e8e8ed;
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    opacity: 0.8;
-    transition: opacity 0.3s ease;
-    white-space: nowrap;
+    color: #333;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 8px 16px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
 }
 
 nav a:hover {
-    opacity: 1;
+    background: rgba(255, 255, 255, 0.9);
+    color: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
 }
 
 /* ==========================================================================
-   Hero Header
+   Frosted Glass Tiles (Header, Sections, Footer)
    ========================================================================== */
-header {
-    text-align: center;
-    padding: 160px 20px 80px;
-    max-width: 980px;
-    margin: 0 auto;
-}
-
-header h1 {
-    font-size: 56px;
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    margin-bottom: 12px;
-    /* Siri-style metallic gradient text */
-    background: linear-gradient(135deg, #ffffff 0%, #86868b 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-header p {
-    font-size: 24px;
-    font-weight: 600;
-    color: var(--text-secondary);
-}
-
-/* ==========================================================================
-   Grid Layout & Feature Cards
-   ========================================================================== */
-.grid-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 24px;
-}
-
-section {
-    background-color: var(--surface-color);
-    border-radius: 30px;
+header, section, footer {
+    max-width: 800px;
+    margin: 0 auto 30px auto;
+    
+    /* The Glass Tile Effect */
+    background: rgba(255, 255, 255, 0.85); /* Mostly white so text is readable */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    
+    border-radius: 32px; /* Super rounded corners */
     padding: 40px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    transition: transform 0.3s ease;
-    scroll-margin-top: 80px;
+    
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section[id] {
+    scroll-margin-top: 100px;
 }
 
 section:hover {
-    transform: scale(1.01);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 50px rgba(0, 0, 0, 0.12);
 }
 
-.full-width {
-    grid-column: 1 / -1;
-    padding: 60px 40px;
+header {
+    text-align: center;
+    padding: 50px 30px;
 }
 
+header h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+}
+
+/* Centers headers inside the cards for a cleaner look */
 section h2 {
-    font-size: 28px;
-    font-weight: 600;
-    margin-bottom: 16px;
-    letter-spacing: -0.01em;
-}
-
-section p {
-    font-size: 17px;
-    color: var(--text-secondary);
-    margin-bottom: 24px;
-    max-width: 600px;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #111;
 }
 
 /* ==========================================================================
-   Images, Lists & Workflow
+   Images, Video, Typography, and Lists
    ========================================================================== */
 img {
-    max-width: 100%;
-    height: 200px;
-    object-fit: contain;
-    margin-bottom: 24px;
-    border-radius: 12px;
+    display: block;
+    max-width: 100%;     /* Prevents image from overflowing */
+    height: auto;        /* Keeps the natural proportions */
+    max-height: 400px;   /* Prevents it from being too overwhelmingly tall */
+    object-fit: contain; /* Ensures the whole image is visible, no cropping! */
+    border-radius: 24px;
+    margin: 20px auto;   /* Perfectly centers the image horizontally */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Fix for the YouTube Video to match the beautiful rounded layout */
+iframe {
+    display: block;
+    width: 100%;         /* Makes it fill the card */
+    aspect-ratio: 16 / 9;/* Standard YouTube video ratio */
+    border: none;
+    border-radius: 24px; /* Matches your glassmorphism theme */
+    margin: 20px auto;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    color: #333;
 }
 
 ul, ol {
-    text-align: left;
-    color: var(--text-secondary);
-    font-size: 17px;
-    margin-left: 20px;
-    display: inline-block;
+    margin-left: 25px;
+    margin-bottom: 20px;
+    font-size: 1.05rem;
 }
 
 li {
     margin-bottom: 8px;
 }
 
-.workflow-cycle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    font-size: 24px;
-    font-weight: 600;
-    color: #fff;
-    background: linear-gradient(135deg, #1d1d1f 0%, #333 100%);
-    padding: 20px 40px;
-    border-radius: 980px; /* Apple pill shape */
-}
-
 /* ==========================================================================
-   Tables
+   Rounded Tables
    ========================================================================== */
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: auto;
+    margin: 20px 0;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    overflow: hidden;
 }
 
 th, td {
-    padding: 16px;
-    border-bottom: 1px solid var(--border-color);
-    text-align: center;
+    padding: 15px;
+    text-align: center; /* Centered table text for a cleaner look */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 th {
-    color: var(--text-primary);
-    font-weight: 600;
-    font-size: 14px;
-}
-
-td {
-    color: var(--text-secondary);
-    font-size: 14px;
+    background: rgba(0, 0, 0, 0.03);
+    font-weight: 700;
 }
 
 tr:last-child td {
@@ -218,19 +201,17 @@ tr:last-child td {
    ========================================================================== */
 footer {
     text-align: center;
-    padding: 60px 20px;
-    margin-top: 60px;
-    border-top: 1px solid var(--border-color);
+    padding: 30px;
+    margin-top: 50px;
 }
 
 footer h3 {
-    font-size: 14px;
-    color: var(--text-secondary);
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+    color: #555;
+    font-size: 1.2rem;
 }
 
 footer p {
-    font-size: 12px;
-    color: var(--text-secondary);
-    font-weight: 400;
+    font-weight: 600;
+    color: #111;
 }
